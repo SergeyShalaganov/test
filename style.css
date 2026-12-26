@@ -1,0 +1,195 @@
+body {
+    
+    color: #333;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f7fa;
+}
+
+
+
+header {
+    background: linear-gradient(135deg, #6e8efb, #a777e3);
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;  /* логотип и меню по краям */
+    align-items: center;             /* выравниваем по вертикали */
+    padding: 0 20px;
+}
+ 
+.logo-link {
+    display: inline-block;
+}
+.main-nav .nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+}
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.2em;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+ 
+/* Hover и активный пункт выглядят одинаково */
+.nav-link:hover,
+.nav-link.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+.dropdown {
+    position: relative;  /* точка отсчета для выпадающего меню */
+}
+ 
+.dropdown-menu {
+    position: absolute;  /* позиционируется относительно .dropdown */
+    top: 100%;          /* прямо под пунктом меню */
+    left: 0;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 5px 0;
+    margin: 0;
+    list-style: none;
+    min-width: 200px;
+    /* По умолчанию - невидимое */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);  /* чуть ниже, для эффекта появления */
+    transition: all 0.3s ease;
+    z-index: 1000;  /* поверх остального контента */
+}
+ 
+/* При наведении на .dropdown - меню появляется */
+.main-nav .dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.main-nav .dropdown-menu li {
+    display: block;
+    width: 100%;
+}
+ 
+.dropdown-menu a {
+    color: #333;
+    text-decoration: none;
+    display: block;
+    padding: 10px 20px;
+    transition: all 0.2s ease;
+    white-space: nowrap;  /* текст не переносится на новую строку */
+    box-sizing: border-box;
+}
+ 
+.dropdown-menu a:hover {
+    background-color: #f5f5f5;
+    color: #6e8efb;
+}
+
+
+main {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+ 
+.post {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    animation: fadeIn 0.6s ease forwards;
+/*           название  длит. плавность  что делать в конце */             
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+ 
+.post:hover {
+    
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+ 
+.post img {
+    margin-right: 25px;
+    border-radius: 8px;
+    
+    width: 200px;
+    height: 150px;
+}
+
+
+ 
+/* Определяем анимацию появления */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+ 
+/* Применяем к карточкам постов */
+.post {
+    animation: slideUp 0.5s ease forwards;
+}
+ 
+/* Каждая следующая карточка появляется чуть позже */
+.post:nth-child(1) { animation-delay: 0s; }
+.post:nth-child(2) { animation-delay: 0.15s; }
+.post:nth-child(3) { animation-delay: 0.3s; }
+
+
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(110, 142, 251, 0.4); }
+    70%  { box-shadow: 0 0 0 10px rgba(110, 142, 251, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(110, 142, 251, 0); }
+}
+ 
+.post a {
+    display: inline-block;
+    background: #6e8efb;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s;
+    animation: pulse 2s infinite;  /* пульсирует каждые 2 секунды */
+}
+ 
+.post a:hover {
+    background: #a777e3;
+    animation: none;  /* при наведении пульсация останавливается */
+}
+
+
+
+/* Контейнер с overflow:hidden чтобы картинка не вылезала за рамки */
+.post {
+    overflow: hidden;
+    /* остальные свойства оставляем */
+}
+ 
+.post img {
+    transition: transform 0.4s ease;
+    /* остальные свойства оставляем */
+}
+ 
+.post:hover img {
+    transform: scale(1.08);  /* увеличиваем на 8% */
+}
+
